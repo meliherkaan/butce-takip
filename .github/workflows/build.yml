@@ -33,8 +33,8 @@ jobs:
           sed -i 's/ext.kotlin_version = .*/ext.kotlin_version = "1.9.22"/' android/build.gradle
 
       - name: Update Kotlin plugin version in settings.gradle
-        run: |
-          sed -i 's/id "org.jetbrains.kotlin.android" version .*/id "org.jetbrains.kotlin.android" version "1.9.22"/' android/settings.gradle
+  run: |
+    sed -i 's|id "org.jetbrains.kotlin.android" version "[^"]*"|id "org.jetbrains.kotlin.android" version "1.9.22" apply false|' android/settings.gradle
 
       - name: Get dependencies
         run: flutter pub get
